@@ -10,3 +10,13 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Product {
+  id String @id @default(uuid())
+  sku String @unique  @db.VarChar(50)
+  name String @db.VarChar(200)
+  description String? @db.Text 
+  price Decimal @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

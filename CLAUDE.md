@@ -30,6 +30,7 @@ START · MISSION · HINT · REVIEW · DEBUG · EXPLAIN [topic] · CHALLENGE · N
 No Kafka/K8s/microservices unless a mission proves the need and trainee approves.
 
 ## Environment (Windows, PowerShell 5.1 + Git Bash)
+- pnpm workspace ở root (`apps/*`), lockfile + `allowBuilds` ở root; chạy `pnpm install` / `pnpm dev` / `pnpm test` từ root, hoặc `pnpm --filter training-api <script>`.
 - App: `apps/training-api` — NestJS 12 (ESM, `.js` import suffix), Vitest, oxlint, pnpm 11.
 - Prisma 7: config in `prisma.config.ts`, client generated to `src/generated/prisma` (gitignored), needs `@prisma/adapter-pg`.
 - Postgres 17 via root `docker-compose.yml` on **127.0.0.1:5433** (5432 = native Postgres on host, don't touch).
